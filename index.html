@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bipul Upadhyay - AI/ML Developer</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #1a1a2e;
+            color: #e0e0e0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid rgba(128, 0, 32, 0.3);
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #e0e0e0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .logo::before {
+            content: '';
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #800020, #b3003b);
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+        .logo:hover::before {
+            transform: scale(1.1);
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+            align-items: center;
+        }
+        .nav-links a {
+            color: rgba(224, 224, 224, 0.8);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #e0e0e0;
+            text-shadow: 0 0 8px rgba(128, 0, 32, 0.5);
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #800020, #b3003b);
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+        .mobile-menu span {
+            width: 28px;
+            height: 3px;
+            background: #e0e0e0;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+        .mobile-menu.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .mobile-menu.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .mobile-menu.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 0 4rem;
+            position: relative;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(128,0,32,0.1)" fill-opacity="1" d="M0,192L80,202.7C160,213,320,235,480,213.3C640,192,800,128,960,128C1120,128,1280,192,1360,224L1440,256L1440,320L1360,320C1280,320,1120,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+        }
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            width: 100%;
+        }
+        .hero-text h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+        .hero-text .tagline {
+            font-size: 1.3rem;
+            color: rgba(224, 224, 224, 0.7);
+            margin-bottom: 2.5rem;
+            line-height: 1.7;
+        }
+        .hero-text .highlight {
+            color: #800020;
+            text-shadow: 0 0 10px rgba(128, 0, 32, 0.4);
+        }
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        .stat-item {
+            text-align: left;
+            transition: transform 0.3s ease;
+        }
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #800020;
+            display: block;
+            text-shadow: 0 0 5px rgba(128, 0, 32, 0.3);
+        }
+        .stat-label {
+            font-size: 0.95rem;
+            color: rgba(224, 224, 224, 0.6);
+        }
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        .profile-card {
+            background: linear-gradient(135deg, rgba(128, 0, 32, 0.15), rgba(179, 0, 59, 0.1));
+            border: 1px solid rgba(128, 0, 32, 0.3);
+            border-radius: 24px;
+            padding: 3rem;
+            text-align: center;
+            backdrop-filter: blur(15px);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(128, 0, 32, 0.2);
+            transition: transform 0.3s ease;
+        }
+        .profile-card:hover {
+            transform: translateY(-10px);
+        }
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #800020, transparent);
+        }
+        .avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #800020, #b3003b);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin: 0 auto 2rem;
+            box-shadow: 0 15px 30px rgba(128, 0, 32, 0.4);
+            transition: transform 0.3s ease;
+        }
+        .avatar:hover {
+            transform: scale(1.05);
+        }
+        .profile-name {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .profile-role {
+            color: rgba(224, 224, 224, 0.7);
+            margin-bottom: 2rem;
+        }
+        .cta-button {
+            background: linear-gradient(135deg, #800020, #b3003b);
+            color: #e0e0e0;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(128, 0, 32, 0.4);
+        }
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(128, 0, 32, 0.5);
+            background: linear-gradient(135deg, #b3003b, #800020);
+        }
+        /* Section Styles */
+        .section {
+            padding: 6rem 0;
+            position: relative;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .section-title {
+            font-size: 2.7rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #e0e0e0;
+        }
+        .section-subtitle {
+            color: rgba(224, 224, 224, 0.6);
+            font-size: 1.15rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        /* About Section */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto 4rem;
+            text-align: center;
+            color: rgba(224, 224, 224, 0.8);
+            font-size: 1.1rem;
+        }
+        .about-content p {
+            margin-bottom: 1.5rem;
+        }
+        /* Experience Cards */
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 2rem;
+        }
+        .experience-card {
+            background: linear-gradient(135deg, rgba(128, 0, 32, 0.15), rgba(179, 0, 59, 0.1));
+            border: 1px solid rgba(128, 0, 32, 0.3);
+            border-radius: 20px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(128, 0, 32, 0.2);
+        }
+        .experience-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(128, 0, 32, 0.5);
+            box-shadow: 0 10px 30px rgba(128, 0, 32, 0.3);
+        }
+        .experience-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #800020, transparent);
+        }
+        .experience-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .company-logo {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #800020, #b3003b);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        .experience-info h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .experience-meta {
+            color: rgba(224, 224, 224, 0.6);
+            font-size: 0.9rem;
+        }
+        .experience-highlights {
+            list-style: none;
+        }
+        .experience-highlights li {
+            margin-bottom: 1rem;
+            position: relative;
+            padding-left: 1.5rem;
+            color: rgba(224, 224, 224, 0.8);
+        }
+        .experience-highlights li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: #800020;
+            font-weight: 700;
+        }
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        .project-card {
+            background: linear-gradient(135deg, rgba(128, 0, 32, 0.15), rgba(179, 0, 59, 0.1));
+            border: 1px solid rgba(128, 0, 32, 0.3);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(128, 0, 32, 0.2);
+        }
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(128, 0, 32, 0.5);
+            box-shadow: 0 10px 30px rgba(128, 0, 32, 0.3);
+        }
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #800020, transparent);
+        }
+        .project-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #800020, #b3003b);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+        .project-card:hover .project-icon {
+            transform: rotate(10deg);
+        }
+        .project-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        .project-description {
+            color: rgba(224, 224, 224, 0.7);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .tech-tag {
+            background: rgba(128, 0, 32, 0.2);
+            color: #800020;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .tech-tag:hover {
+            background: rgba(128, 0, 32, 0.4);
+            transform: translateY(-2px);
+        }
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .skill-group {
+            background: linear-gradient(135deg, rgba(128, 0, 32, 0.15), rgba(179, 0, 59, 0.1));
+            border: 1px solid rgba(128, 0, 32, 0.3);
+            border-radius: 20px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(128, 0, 32, 0.2);
+        }
+        .skill-group::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #800020, transparent);
+        }
+        .skill-group h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .skill-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #800020, #b3003b);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+        .skill-item {
+            background: rgba(224, 224, 224, 0.05);
+            border: 1px solid rgba(128, 0, 32, 0.3);
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .skill-item:hover {
+            background: rgba(128, 0, 32, 0.3);
+            border-color: #800020;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(128, 0, 32, 0.3);
+        }
+        /* Education Timeline */
+        .education-timeline {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .education-item {
+            background: linear-gradient(135deg, rgba(128, 0, 32, 0.15), rgba(179, 0, 59, 0.1));
+            border: 1px solid rgba(128, 0, 32, 0.3);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(128, 0, 32, 0.2);
+        }
+        .education-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #800020, transparent);
+        }
+        .education-degree {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .education-school {
+            color: rgba(224, 224, 224, 0.8);
+            margin-bottom: 1rem;
+        }
+        .education-meta {
+            display: flex;
+            gap: 2rem;
+            color: rgba(224, 224, 224, 0.6);
+            font-size: 0.9rem;
+        }
+        .cgpa-badge {
+            background: linear-gradient(135deg, #800020, #b3003b);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        /* Certifications */
+        .certifications-list {
+            max-width: 800px;
+            margin: 0 auto;
+            list-style: none;
+        }
+        .certification-item {
+            background: linear-gradient(135deg, rgba(128, 0, 32, 0.15), rgba(179, 0, 59, 0.1));
+            border: 1px solid rgba(128, 0, 32, 0.3);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(128, 0, 32, 0.2);
+            color: rgba(224, 224, 224, 0.8);
+        }
+        .certification-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #800020, transparent);
+        }
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .contact-card {
+            background: linear-gradient(135deg, rgba(128, 0, 32, 0.15), rgba(179, 0, 59, 0.1));
+            border: 1px solid rgba(128, 0, 32, 0.3);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(128, 0, 32, 0.2);
+        }
+        .contact-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(128, 0, 32, 0.5);
+            box-shadow: 0 10px 30px rgba(128, 0, 32, 0.3);
+        }
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #800020, transparent);
+        }
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #800020, #b3003b);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 0 auto 1rem;
+        }
+        .contact-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        .contact-card a {
+            color: rgba(224, 224, 224, 0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .contact-card a:hover {
+            color: #800020;
+            text-shadow: 0 0 5px rgba(128, 0, 32, 0.4);
+        }
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, rgba(128, 0, 32, 0.05), rgba(179, 0, 59, 0.05));
+            border-top: 1px solid rgba(128, 0, 32, 0.3);
+            padding: 2rem 0;
+            text-align: center;
+            color: rgba(224, 224, 224, 0.6);
+        }
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .mobile-menu {
+                display: flex;
+            }
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: rgba(26, 26, 46, 0.95);
+                backdrop-filter: blur(15px);
+                flex-direction: column;
+                padding: 2rem 0;
+                gap: 1.5rem;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            }
+            .nav-links.active {
+                display: flex;
+                animation: slideIn 0.3s ease-in-out;
+            }
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                text-align: center;
+            }
+            .hero-text h1 {
+                font-size: 2.8rem;
+            }
+            .hero-stats {
+                justify-content: center;
+                gap: 2rem;
+            }
+            .experience-grid {
+                grid-template-columns: 1fr;
+            }
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                padding: 0 1rem;
+            }
+        }
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .fade-in {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        /* Background Elements */
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 10% 90%, rgba(128, 0, 32, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 90% 10%, rgba(179, 0, 59, 0.15) 0%, transparent 50%);
+            z-index: -1;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    <header>
+        <nav class="container">
+            <div class="logo">
+                Bipul Upadhyay
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#experience" class="nav-link">Experience</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="mobile-menu" id="mobileMenu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <section id="home" class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text fade-in">
+                        <h1>Hello! I'm <span class="highlight">Bipul Upadhyay</span></h1>
+                        <p class="tagline">
+                            A passionate <strong>AI/ML Software Engineer</strong> currently working at
+                            <span class="highlight">Sphinx Worldbiz</span>. Specializing in building
+                            intelligent systems that solve real-world problems using Machine Learning,
+                            Computer Vision, and Generative AI.
+                        </p>
+                        <div class="hero-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">2+</span>
+                                <span class="stat-label">Years Experience</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">10+</span>
+                                <span class="stat-label">AI Projects</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">5+</span>
+                                <span class="stat-label">Technologies</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-visual fade-in">
+                        <div class="profile-card">
+                            <div class="avatar">🤖</div>
+                            <h3 class="profile-name">Bipul Upadhyay</h3>
+                            <p class="profile-role">AI/ML Software Engineer</p>
+                            <a href="#contact" class="cta-button">Let's Connect</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="about" class="section">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <h2 class="section-title">About Me</h2>
+                    <p class="section-subtitle">My professional profile and educational background</p>
+                </div>
+                <div class="about-content fade-in">
+                    <p>I am Bipul Upadhyay, an AI/ML Software Engineer based in Noida, Uttar Pradesh (201309). With over 2 years of experience in developing intelligent systems, I specialize in Machine Learning, Computer Vision, and Generative AI. I am passionate about creating solutions that address real-world challenges through innovative AI technologies.</p>
+                    <p>My journey began with a background in Mechanical Engineering, transitioning into AI and software development. I am committed to continuous learning and staying updated with the latest advancements in the field.</p>
+                </div>
+                <h3 class="section-title fade-in" style="font-size: 2rem; text-align: center; margin-bottom: 2rem;">Education</h3>
+                <div class="education-timeline">
+                    <div class="education-item fade-in">
+                        <div class="education-degree">B.Tech. in Mechanical Engg.</div>
+                        <div class="education-school">Vidya College Of Engineering, Meerut</div>
+                        <div class="education-meta">
+                            <span>Aug 2020 - Sep 2023</span>
+                            <span class="cgpa-badge">CGPA: 7.33</span>
+                        </div>
+                    </div>
+                    <div class="education-item fade-in">
+                        <div class="education-degree">Diploma in Mechanical Engg.</div>
+                        <div class="education-school">Govt. Polytechnic College, Khoonimajra</div>
+                        <div class="education-meta">
+                            <span>Aug 2018 - Aug 2020</span>
+                            <span class="cgpa-badge">CGPA: 6.9</span>
+                        </div>
+                    </div>
+                </div>
+                <h3 class="section-title fade-in" style="font-size: 2rem; text-align: center; margin: 4rem 0 2rem;">Certifications</h3>
+                <ul class="certifications-list">
+                    <li class="certification-item fade-in">CampusX DLCV</li>
+                    <li class="certification-item fade-in">Intellipaat SQL</li>
+                    <li class="certification-item fade-in">Udemy GenAI, Machine Learning</li>
+                    <li class="certification-item fade-in">KrishnaikAI AgenticAI (Pursuing)</li>
+                </ul>
+            </div>
+        </section>
+        <section id="experience" class="section">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <h2 class="section-title">Work Experience</h2>
+                    <p class="section-subtitle">
+                        My professional journey in AI/ML development and the innovative projects I've worked on.
+                    </p>
+                </div>
+                <div class="experience-grid">
+                    <div class="experience-card fade-in">
+                        <div class="experience-header">
+                            <div class="company-logo">S</div>
+                            <div class="experience-info">
+                                <h3>Software Developer (AI/ML)</h3>
+                                <div class="experience-meta">Sphinx Worldbiz Pvt. Ltd • May 2024 - Present • Noida, U.P</div>
+                            </div>
+                        </div>
+                        <ul class="experience-highlights">
+                            <li><strong>AI Job Portal:</strong> Developed job recommendation and candidate matching services with ML algorithms</li>
+                            <li><strong>Private RAG System:</strong> Implemented RAG model with ChromaDB for domain-specific Q&A</li>
+                            <li><strong>AI Conversational Dialer:</strong> Built AI-powered dialer with Gemini and Twilio integration</li>
+                            <li><strong>HRMS Chatbot:</strong> Created intelligent assistant using LangChain Framework</li>
+                            <li><strong>Face Recognition System:</strong> Developed automated attendance with deep learning</li>
+                            <li><strong>Instruct Vision:</strong> AI-driven app with Florence and SAM2 models</li>
+                        </ul>
+                    </div>
+                    <div class="experience-card fade-in">
+                        <div class="experience-header">
+                            <div class="company-logo">I</div>
+                            <div class="experience-info">
+                                <h3>Trainee</h3>
+                                <div class="experience-meta">Intellipaat • Sep 2023 - Apr 2024 • Online</div>
+                            </div>
+                        </div>
+                        <ul class="experience-highlights">
+                            <li><strong>Data Analysis:</strong> Conducted EDA on Titanic, Agriculture, and Zomato datasets</li>
+                            <li><strong>Machine Learning:</strong> Developed Logistic Regression and Decision Tree models</li>
+                            <li><strong>Tools Mastery:</strong> Advanced proficiency in Pandas, Matplotlib, and Seaborn</li>
+                            <li><strong>Insights Generation:</strong> Derived actionable insights from complex datasets</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="projects" class="section">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <h2 class="section-title">Featured Projects</h2>
+                    <p class="section-subtitle">
+                        Innovative AI/ML solutions I've built to solve real-world challenges.
+                    </p>
+                </div>
+                <div class="projects-grid">
+                    <div class="project-card fade-in">
+                        <div class="project-icon">📄</div>
+                        <h3 class="project-title">Document Information Extractor</h3>
+                        <p class="project-description">
+                            AI-driven application for structured data extraction from Aadhaar and PAN cards using advanced OCR technology.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">OCR</span>
+                            <span class="tech-tag">OpenCV</span>
+                            <span class="tech-tag">AI</span>
+                        </div>
+                    </div>
+                    <div class="project-card fade-in">
+                        <div class="project-icon">🚗</div>
+                        <h3 class="project-title">License Plate Detection</h3>
+                        <p class="project-description">
+                            Automatic vehicle license plate recognition system using YOLOv8 for detection and Tesseract OCR for character recognition.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">YOLOv8</span>
+                            <span class="tech-tag">OpenCV</span>
+                            <span class="tech-tag">Tesseract</span>
+                            <span class="tech-tag">Computer Vision</span>
+                        </div>
+                    </div>
+                    <div class="project-card fade-in">
+                        <div class="project-icon">📰</div>
+                        <h3 class="project-title">NewsBot</h3>
+                        <p class="project-description">
+                            Real-time news aggregation app with intelligent categorization using Google's Gemini AI for natural language processing.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Gemini AI</span>
+                            <span class="tech-tag">NLP</span>
+                            <span class="tech-tag">API Integration</span>
+                            <span class="tech-tag">Real-time</span>
+                        </div>
+                    </div>
+                    <div class="project-card fade-in">
+                        <div class="project-icon">🧠</div>
+                        <h3 class="project-title">Agentic RAG</h3>
+                        <p class="project-description">
+                            Adaptive RAG system with agent-based reasoning using LangGraph for dynamically improved retrieval accuracy.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">LangGraph</span>
+                            <span class="tech-tag">RAG</span>
+                            <span class="tech-tag">AI Agents</span>
+                            <span class="tech-tag">LangChain</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="skills" class="section">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <h2 class="section-title">Technical Skills</h2>
+                    <p class="section-subtitle">
+                        Technologies and tools I use to build intelligent solutions.
+                    </p>
+                </div>
+                <div class="skills-container">
+                    <div class="skill-group fade-in">
+                        <h3><span class="skill-icon">💻</span>Programming Languages</h3>
+                        <div class="skill-list">
+                            <span class="skill-item">Python</span>
+                            <span class="skill-item">SQL</span>
+                        </div>
+                    </div>
+                    <div class="skill-group fade-in">
+                        <h3><span class="skill-icon">🗄️</span>DBMS</h3>
+                        <div class="skill-list">
+                            <span class="skill-item">MySQL</span>
+                            <span class="skill-item">SSMS</span>
+                        </div>
+                    </div>
+                    <div class="skill-group fade-in">
+                        <h3><span class="skill-icon">🤖</span>Domains (AI)</h3>
+                        <div class="skill-list">
+                            <span class="skill-item">Machine Learning</span>
+                            <span class="skill-item">Computer Vision</span>
+                            <span class="skill-item">GenAI</span>
+                            <span class="skill-item">RAG</span>
+                            <span class="skill-item">Agents</span>
+                        </div>
+                    </div>
+                    <div class="skill-group fade-in">
+                        <h3><span class="skill-icon">🛠️</span>Frameworks</h3>
+                        <div class="skill-list">
+                            <span class="skill-item">Langchain</span>
+                            <span class="skill-item">Langgraph</span>
+                            <span class="skill-item">CrewAI</span>
+                            <span class="skill-item">OpenCV</span>
+                            <span class="skill-item">PyTorch</span>
+                        </div>
+                    </div>
+                    <div class="skill-group fade-in">
+                        <h3><span class="skill-icon">👁️</span>Vision Models</h3>
+                        <div class="skill-list">
+                            <span class="skill-item">YOLO</span>
+                            <span class="skill-item">Florence</span>
+                        </div>
+                    </div>
+                    <div class="skill-group fade-in">
+                        <h3><span class="skill-icon">💬</span>Chat Models</h3>
+                        <div class="skill-list">
+                            <span class="skill-item">llama (text, vision)</span>
+                            <span class="skill-item">Gemini</span>
+                        </div>
+                    </div>
+                    <div class="skill-group fade-in">
+                        <h3><span class="skill-icon">☁️</span>Models Hub</h3>
+                        <div class="skill-list">
+                            <span class="skill-item">Ollama</span>
+                            <span class="skill-item">Groq</span>
+                            <span class="skill-item">HuggingFace</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="contact" class="section">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <h2 class="section-title">Get in Touch</h2>
+                    <p class="section-subtitle">
+                        Let's connect and discuss potential collaborations or opportunities.
+                    </p>
+                </div>
+                <div class="contact-grid">
+                    <div class="contact-card fade-in">
+                        <div class="contact-icon">✉️</div>
+                        <h3>Email</h3>
+                        <a href="mailto:upadhyaybipul142@gmail.com">upadhyaybipul142@gmail.com</a>
+                    </div>
+                    <div class="contact-card fade-in">
+                        <div class="contact-icon">📞</div>
+                        <h3>Phone</h3>
+                        <a href="tel:+918957819309">+91 8957819309</a>
+                    </div>
+                    <div class="contact-card fade-in">
+                        <div class="contact-icon">📍</div>
+                        <h3>Location</h3>
+                        <p>Noida, Uttar Pradesh (201309)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Bipul Upadhyay. All rights reserved.</p>
+        </div>
+    </footer>
+    <script>
+        // Mobile menu toggle
+        const mobileMenu = document.getElementById('mobileMenu');
+        const navLinks = document.getElementById('navLinks');
+        mobileMenu.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Smooth scroll and active link update
+        const navLinkElements = document.querySelectorAll('.nav-link');
+        navLinkElements.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href').substring(1);
+                const targetSection = document.getElementById(targetId);
+                targetSection.scrollIntoView({ behavior: 'smooth' });
+                
+                // Update active link
+                navLinkElements.forEach(nav => nav.classList.remove('active'));
+                link.classList.add('active');
+
+                // Close mobile menu on link click
+                if (navLinks.classList.contains('active')) {
+                    mobileMenu.classList.remove('active');
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+
+        // Scroll-based active link highlighting
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinkElements.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Parallax effect for hero section
+        window.addEventListener('scroll', () => {
+            const hero = document.querySelector('.hero');
+            const scrollPosition = window.pageYOffset;
+            hero.style.backgroundPositionY = `${scrollPosition * 0.3}px`;
+        });
+    </script>
+</body>
+</html>
